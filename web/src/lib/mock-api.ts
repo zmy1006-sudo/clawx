@@ -4,12 +4,24 @@
  * Sprint 1 替换为真实 API 调用
  */
 
+export type Transaction = {
+  id: string; type: string; amount: number; balanceAfter: number;
+  description: string; taskId?: string; createdAt: string;
+};
+
+export type Wallet = {
+  balance: number; frozenBalance: number; totalSpent: number; totalRevenue: number;
+  transactions: Transaction[];
+};
+
 type MockTask = {
   id: string; title: string; type: string; status: string;
   budget: number; actualCost: number | null; createdAt: string;
   result: { summary?: string; keywords?: string[]; duration?: number } | null;
   passed: boolean | null; score: number | null;
 };
+
+export type Task = MockTask;
 
 const DELAY = 600; // 模拟网络延迟
 
@@ -175,7 +187,7 @@ export async function apiGetTask(id: string) {
 export async function apiCreateTask(data: {
   title: string;
   type: string;
-  inputData: Record<string, unknown>;
+  input_data: Record<string, unknown>;
   budget: number;
 }) {
   await wait(DELAY);
@@ -212,13 +224,20 @@ export async function apiDeposit(amount: number) {
   return { success: true, balance: mockWallet.balance };
 }
 
+export { mockAgents as MOCK_AGENTS, mockTasks as MOCK_TASKS, mockWallet as MOCK_WALLET };
 export async function apiGetAgents() {
   await wait(DELAY);
   return mockAgents;
 }
 
 // 冷启动场景的输入Schema
-export const TASK_SCENARIOS = [
+export type TaskScenario = {
+  id: string; name: string; description: string; icon: string;
+  inputFields: { key: string; label: string; placeholder?: string; type?: string; options?: string[] }[];
+  suggestedPrice: number;
+};
+
+export const TASK_SCENARIOS: TaskScenario[] = [
   {
     id: "video_summary",
     name: "📹 视频总结",
