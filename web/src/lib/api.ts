@@ -6,7 +6,7 @@
  * NEXT_PUBLIC_API_URL        → 真实后端地址
  */
 
-import { MOCK_TASKS, MOCK_WALLET, MOCK_AGENTS, apiLogin as mockLogin, apiRegister as mockRegister, apiGetTasks as mockGetTasks, apiGetWallet as mockGetWallet, apiDeposit as mockDeposit, apiCreateTask as mockCreateTask, apiGetAgents as mockGetAgents } from './mock-api';
+import { MOCK_TASKS, MOCK_WALLET, MOCK_AGENTS, DEMO_USER, apiLogin as mockLogin, apiRegister as mockRegister, apiGetTasks as mockGetTasks, apiGetWallet as mockGetWallet, apiDeposit as mockDeposit, apiCreateTask as mockCreateTask, apiGetAgents as mockGetAgents, exportTaskForClawxia as mockExportTask, importTaskResult as mockImportResult } from './mock-api';
 
 const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK === 'true';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
@@ -20,6 +20,7 @@ export type Task = {
   id: string; title: string; type: string; status: TaskStatus;
   budget: number; actualCost: number | null; score: number | null;
   passed: boolean | null; result: Record<string, unknown> | null; createdAt: string;
+  agentName?: string; agentModel?: string;
 };
 
 export type Agent = {
@@ -175,6 +176,6 @@ export async function apiGetAgent(id: string): Promise<Agent> {
 export const ENV = { useMock: USE_MOCK, apiBase: API_BASE };
 
 // Re-export TASK_SCENARIOS from mock-api
-export { TASK_SCENARIOS } from './mock-api';
+export { TASK_SCENARIOS, DEMO_USER } from './mock-api';
 export type { TaskScenario } from './mock-api';
 export type { Wallet, Transaction } from './mock-api';
