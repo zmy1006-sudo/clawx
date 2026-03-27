@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#060D1A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D1B35;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00C8FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0057FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0057FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7B2FFF;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowStrong" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="400" rx="60" fill="url(#bgGrad)"/>
+
+  <!-- Hexagonal grid lines (subtle) -->
+  <g opacity="0.08" stroke="#00C8FF" stroke-width="0.5" fill="none">
+    <polygon points="200,50 320,120 320,280 200,350 80,280 80,120"/>
+    <polygon points="200,80 290,130 290,270 200,320 110,270 110,130"/>
+  </g>
+
+  <!-- Spider claw arms (network lines) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upper left arm -->
+    <line x1="200" y1="200" x2="130" y2="130" stroke="url(#brandGrad)" stroke-width="6" filter="url(#glow)"/>
+    <!-- Upper right arm -->
+    <line x1="200" y1="200" x2="270" y2="130" stroke="url(#brandGrad)" stroke-width="6" filter="url(#glow)"/>
+    <!-- Lower left arm -->
+    <line x1="200" y1="200" x2="120" y2="260" stroke="url(#accentGrad)" stroke-width="6" filter="url(#glow)"/>
+    <!-- Lower right arm -->
+    <line x1="200" y1="200" x2="280" y2="260" stroke="url(#accentGrad)" stroke-width="6" filter="url(#glow)"/>
+    <!-- Bottom arm -->
+    <line x1="200" y1="200" x2="200" y2="310" stroke="#7B2FFF" stroke-width="5" filter="url(#glow)"/>
+    <!-- Top arm -->
+    <line x1="200" y1="200" x2="200" y2="85" stroke="#00C8FF" stroke-width="5" filter="url(#glow)"/>
+  </g>
+
+  <!-- Network node dots on arm ends -->
+  <g>
+    <!-- Outer nodes -->
+    <circle cx="130" cy="130" r="10" fill="#00C8FF" filter="url(#glowStrong)"/>
+    <circle cx="270" cy="130" r="10" fill="#00C8FF" filter="url(#glowStrong)"/>
+    <circle cx="120" cy="260" r="9" fill="#0057FF" filter="url(#glowStrong)"/>
+    <circle cx="280" cy="260" r="9" fill="#0057FF" filter="url(#glowStrong)"/>
+    <circle cx="200" cy="310" r="8" fill="#7B2FFF" filter="url(#glowStrong)"/>
+    <circle cx="200" cy="85" r="8" fill="#00C8FF" filter="url(#glowStrong)"/>
+    <!-- Inner nodes (midpoint) -->
+    <circle cx="165" cy="165" r="5" fill="#00C8FF" opacity="0.7"/>
+    <circle cx="235" cy="165" r="5" fill="#00C8FF" opacity="0.7"/>
+    <circle cx="160" cy="230" r="5" fill="#0057FF" opacity="0.7"/>
+    <circle cx="240" cy="230" r="5" fill="#0057FF" opacity="0.7"/>
+  </g>
+
+  <!-- Central claw body - stylized crayfish claw shape -->
+  <g filter="url(#glowStrong)">
+    <!-- Main claw body -->
+    <path d="M200 155
+             C220 155 240 170 245 185
+             L260 200
+             L245 215
+             C240 230 220 245 200 245
+             C180 245 160 230 155 215
+             L140 200
+             L155 185
+             C160 170 180 155 200 155 Z"
+          fill="url(#brandGrad)" opacity="0.9"/>
+    <!-- Inner detail -->
+    <path d="M200 170
+             C212 170 222 178 225 188
+             L235 200
+             L225 212
+             C222 222 212 230 200 230
+             C188 230 178 222 175 212
+             L165 200
+             L175 188
+             C178 178 188 170 200 170 Z"
+          fill="#060D1A" opacity="0.6"/>
+    <!-- Claw pincher lines -->
+    <line x1="165" y1="200" x2="155" y2="188" stroke="#00C8FF" stroke-width="2" opacity="0.6"/>
+    <line x1="235" y1="200" x2="245" y2="188" stroke="#00C8FF" stroke-width="2" opacity="0.6"/>
+    <line x1="165" y1="200" x2="155" y2="212" stroke="#00C8FF" stroke-width="2" opacity="0.6"/>
+    <line x1="235" y1="200" x2="245" y2="212" stroke="#00C8FF" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- Claw text -->
+  <text x="200" y="370" font-family="'Inter', 'Arial', sans-serif" font-size="28" font-weight="700"
+        fill="#E8F2FF" text-anchor="middle" letter-spacing="3">ClawX</text>
+
+  <!-- Accent line under text -->
+  <rect x="155" y="378" width="90" height="2" rx="1" fill="url(#brandGrad)" opacity="0.7"/>
+</svg>

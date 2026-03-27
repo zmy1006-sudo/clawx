@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #00C8FF;
+  --color-secondary: #0057FF;
+  --color-accent: #7B2FFF;
+  --color-bg-dark: #060D1A;
+  --color-bg-card: #0A1628;
+  --color-border: #1a2a4a;
+  --color-text: #E8F2FF;
+  --color-text-muted: #8899bb;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #060D1A;
+  color: #E8F2FF;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #060D1A; }
+::-webkit-scrollbar-thumb { background: #1a2a4a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00C8FF; }
+
+/* Focus styles */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
+
+/* Utility classes */
+.bg-primary { background-color: #00C8FF; }
+.bg-secondary { background-color: #0057FF; }
+.bg-accent { background-color: #7B2FFF; }
+.text-primary { color: #00C8FF; }
+.text-secondary { color: #0057FF; }
